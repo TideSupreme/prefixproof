@@ -1,0 +1,11 @@
+Hello, Sharks!
+
+In BGP today, the wrong network can stand up and say, “I own YouTube,” “I own your wallet,” or “I own that bank,” and too much of the internet still has to decide whether to believe a registry, a route object, or an operator who might be wrong, compromised, or asleep.
+
+That failure hurts everyone with an IP prefix: cloud providers, exchanges, hospitals, telecoms, governments, and the users whose traffic silently takes the wrong path. RPKI helps, but it still anchors trust in registries and live control planes. If the authority can be stale, coerced, breached, or overridden, forged route authority is still possible.
+
+We built PrefixProof: a TideCloak-powered route authority layer where ownership and origin permission travel as a public, verifiable proof. An operator claims a prefix, delegates a specific ASN for a time window, revokes or transfers that authority, and a verifier answers one question in plain English: should this route announcement be accepted?
+
+The centerpiece is TideCloak. PrefixProof doesn’t ask a registrar, cloud console, or hidden master key to bless the route at verification time. The operator’s authority manifest is encrypted and decrypted through Tide’s user-owned cryptography, so the app can persist the evidence while the platform cannot read or mint it. The session is DPoP-bound, so stealing a bearer token doesn’t become stealing route authority. Server verification uses Tide-issued identity claims, tying actions to a cryptographic user identity instead of a dashboard account. And the delegation model maps cleanly to Tide’s Doken idea: lend scoped power — one ASN, one prefix, one expiry — without handing over the owner’s key. The Forseti-style policy is visible too: a route is only valid if the token itself satisfies prefix, ASN, status, and time rules. Without TideCloak, someone has to hold the master key, run the privileged database, or become the trusted middleman. Here, that middleman simply doesn’t exist.
+
+This is for network operators, exchanges, cloud providers, RIR-adjacent tooling, and routing security teams who need route legitimacy to be checked by anyone, not granted by someone. PrefixProof turns BGP trust from “believe my database” into “verify this fact,” and that’s the internet we should have been routing on all along.

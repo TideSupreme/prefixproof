@@ -1,0 +1,20 @@
+{
+  "claimPrefix": "203.0.113.0/24",
+  "ownerName": "Northstar Exchange Network",
+  "abuseContact": "noc@northstar.example",
+  "ownershipEvidence": "RIR allocation ARIN-2026-4471 and board-approved LOA for Northstar edge routers.",
+  "delegatePrefix": "203.0.113.0/24",
+  "originASN": "AS64500",
+  "expiresAt": "2026-06-18T18:00:00Z",
+  "routePolicy": "Only advertise the exact /24 from Northstar edge POPs during the DDoS mitigation window.",
+  "verifyPrefix": "203.0.113.0/24",
+  "verifyASN": "AS64500",
+  "observedPath": "AS64496 AS64500 from edge-rtr-7, exact /24, no more-specific leak observed.",
+  "revokePrefix": "198.51.100.0/24",
+  "revokeASN": "AS64599",
+  "revocationReason": "Temporary mitigation contract ended; all acceptance filters should reject this ASN immediately.",
+  "transferPrefix": "192.0.2.0/24",
+  "newOwner": "HarborNet Research Transit",
+  "successorASN": "AS64555",
+  "transferMemo": "Asset sale completed; route authority moves at 00:00 UTC with old delegations closed."
+}

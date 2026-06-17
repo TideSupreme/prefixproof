@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrefixProof Pitch Deck</title>
+  <style>
+    :root { --brand:#0f766e; --brand-dark:#0b4f4a; --accent:#f59e0b; --ink:#071316; --paper:#f8fbf7; --muted:#64748b; --line:rgba(15,118,110,.18); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#dfe9e4; color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    .slide { width:1280px; height:720px; padding:54px; margin:0 auto 24px; background:radial-gradient(circle at 12% 5%, rgba(15,118,110,.2), transparent 34%), var(--paper); overflow:hidden; position:relative; }
+    .brand { display:flex; gap:12px; align-items:center; font-weight:900; letter-spacing:-.04em; }
+    .logo { width:48px; height:48px; border-radius:16px; display:grid; place-items:center; background:linear-gradient(135deg,var(--brand),#14b8a6); color:white; box-shadow:0 14px 38px rgba(15,118,110,.28); }
+    h1 { font-size:62px; line-height:.95; letter-spacing:-.07em; margin:42px 0 18px; max-width:870px; }
+    h2 { font-size:42px; line-height:1; letter-spacing:-.055em; margin:0 0 18px; }
+    p, li { font-size:24px; line-height:1.35; color:var(--muted); }
+    .eyebrow { color:var(--brand); text-transform:uppercase; letter-spacing:.15em; font-size:14px; font-weight:900; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:stretch; }
+    .card, .screen { background:rgba(255,255,255,.86); border:1px solid var(--line); border-radius:28px; padding:28px; box-shadow:0 24px 80px rgba(7,19,22,.13); }
+    .chip { display:inline-block; padding:8px 13px; border-radius:999px; color:var(--brand-dark); border:1px solid var(--line); background:rgba(15,118,110,.06); font-weight:850; }
+    .btn { display:inline-block; margin-top:24px; padding:14px 22px; border-radius:999px; background:linear-gradient(135deg,var(--brand),#14b8a6); color:white; font-weight:900; }
+    .route { height:380px; border-radius:30px; padding:30px; color:white; background:linear-gradient(135deg,#062321,var(--brand) 55%,var(--accent)); }
+    .node { border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.13); border-radius:20px; padding:18px; margin-bottom:16px; width:74%; }
+    .node:nth-child(2){ margin-left:70px; } .node:nth-child(3){ margin-left:140px; }
+    .screen h3 { font-size:26px; margin:0 0 8px; }
+    .field { border:1px solid rgba(100,116,139,.28); border-radius:14px; padding:13px; margin:10px 0; background:white; color:#334155; }
+    .proof { font-family:ui-monospace, Menlo, monospace; font-size:15px; color:var(--brand-dark); overflow-wrap:anywhere; }
+    .ok { color:#15803d; } .bad { color:#dc2626; }
+    .footer { position:absolute; left:54px; bottom:34px; color:var(--muted); font-weight:750; }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <div class="brand"><div class="logo">Pƒ</div><div>PrefixProof<br><span class="eyebrow">Route rights without a registry master switch</span></div></div>
+    <h1>Stop forged BGP announcements before the internet believes them.</h1>
+    <p>IP prefix ownership and ASN origin permission become a Tide-backed proof that travels with the route.</p>
+    <div class="btn">Continue with Tide</div>
+    <div class="footer">Hook: turn “trust my database” into “verify this fact.”</div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">The failure mode</span>
+    <h2>Internet routing still trusts sleepy, stale, or compromised authorities.</h2>
+    <div class="grid">
+      <div class="card"><h2>2008</h2><p>Pakistan Telecom announces YouTube space. Traffic follows the lie.</p></div>
+      <div class="card"><h2>2018</h2><p>MyEtherWallet traffic is pulled through a hijacked Amazon Route 53 route.</p></div>
+      <div class="card"><h2>Today</h2><p>RPKI and IRR reduce risk, but trust still anchors in registries and operator control planes.</p></div>
+      <div class="card"><h2>The question</h2><p>Is this ASN allowed to originate this prefix right now?</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Solution</span>
+    <h2>PrefixProof builds a cryptographic route-authority ledger.</h2>
+    <div class="route">
+      <div class="node"><span class="chip" style="color:white;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)">Claim</span><h3>203.0.113.0/24</h3><p style="color:white">Tide-sealed owner manifest</p></div>
+      <div class="node"><span class="chip" style="color:white;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)">Delegate</span><h3>AS64500 until 18:00 UTC</h3><p style="color:white">Scoped route capability</p></div>
+      <div class="node"><span class="chip" style="color:white;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)">Verify</span><h3>Accept route</h3><p style="color:white">Policy checks pass publicly</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Real app screen · login</span>
+    <div class="grid">
+      <div>
+        <h2>The login page is the pitch cover.</h2>
+        <p>DPoP-bound Tide login frames the promise: copied tokens do not become copied route authority.</p>
+      </div>
+      <div class="screen">
+        <div class="brand"><div class="logo">Pƒ</div><div>PrefixProof<br><span class="eyebrow">Public route authority, privately controlled</span></div></div>
+        <h3 style="font-size:34px;margin-top:24px">Stop forged route announcements before the internet believes them.</h3>
+        <p>Claim an IP prefix, delegate one ASN for one time window, and let anyone verify the route from a Tide-backed proof.</p>
+        <div class="btn">Continue with Tide</div>
+        <p class="proof">DPoP-bound login keeps a copied token from becoming copied route authority.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Real app screen · claim and delegate</span>
+    <div class="grid">
+      <div class="screen">
+        <span class="chip">Step 1 · Ownership</span>
+        <h3>Seal prefix ownership</h3>
+        <div class="field">Prefix: 203.0.113.0/24</div>
+        <div class="field">Owner: Northstar Exchange Network</div>
+        <div class="field">Evidence: RIR allocation ARIN-2026-4471</div>
+        <div class="btn">Create Tide proof</div>
+      </div>
+      <div class="screen">
+        <span class="chip">Doken-style scope</span>
+        <h3>ASN authority delegated</h3>
+        <p>AS64500 may originate 203.0.113.0/24 until 2026-06-18T18:00:00Z.</p>
+        <p class="proof">Delegation proof: pp-0d9a4471</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Real app screen · public verifier</span>
+    <div class="grid">
+      <div class="screen">
+        <h3>Check a route announcement</h3>
+        <div class="field">Announced prefix: 203.0.113.0/24</div>
+        <div class="field">Origin ASN: AS64500</div>
+        <div class="field">Observed path: AS64496 AS64500 from edge-rtr-7</div>
+        <div class="btn">Verify announcement</div>
+      </div>
+      <div class="screen">
+        <span class="chip">Verdict</span>
+        <h3 class="ok">Accept this BGP origin</h3>
+        <p class="ok">✓ Owner claim exists</p>
+        <p class="ok">✓ ASN delegation exists</p>
+        <p class="ok">✓ Delegation not expired</p>
+        <p class="ok">✓ No matching revocation</p>
+        <p class="ok">✓ No successor transfer</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Why TideCloak</span>
+    <h2>No registrar, server key, or platform console gets to mint route authority.</h2>
+    <div class="grid">
+      <div class="card"><h3>Self encryption</h3><p>The app persists ciphertext proof records it cannot read or forge.</p></div>
+      <div class="card"><h3>DPoP sessions</h3><p>A stolen token is inert without the device key that created it.</p></div>
+      <div class="card"><h3>Doken-style delegation</h3><p>Scoped power: one prefix, one ASN, one expiry — not credential sharing.</p></div>
+      <div class="card"><h3>Forseti-style policy</h3><p>Verifier logic checks rules as facts, not as client-side suggestions.</p></div>
+    </div>
+    <div class="footer">The middleman simply does not exist.</div>
+  </section>
+</body>
+</html>
